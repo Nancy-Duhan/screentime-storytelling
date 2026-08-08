@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* Warm Pastel Color Palette for Ghibli-inspired Homepage */
+:root {
+  /* Sky colors */
+  --sky-light: #E8F4F8;
+  --sky-mid: #FFE4CC;
+  
+  /* Room colors */
+  --wall: #FFF8F0;
+  --wood: #D4A574;
+  --sunlight: #FFF4B2;
+  
+  /* Accent colors */
+  --sage-green: #B8D4B8;
+  --coral: #FFB3B3;
+  --soft-yellow: #FFF9C4;
+  --leaf-green: #8FBC8F;
+  
+  /* UI colors */
+  --button-ignore: #B8D4B8;
+  --button-check: #FFCCCB;
+  --shadow: rgba(0, 0, 0, 0.08);
+  --shadow-strong: rgba(0, 0, 0, 0.12);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  /* Custom colors */
+  --color-sky-light: var(--sky-light);
+  --color-sky-mid: var(--sky-mid);
+  --color-wall: var(--wall);
+  --color-wood: var(--wood);
+  --color-sunlight: var(--sunlight);
+  --color-sage: var(--sage-green);
+  --color-coral: var(--coral);
+  --color-soft-yellow: var(--soft-yellow);
+  --color-leaf: var(--leaf-green);
+}
+
+body {
+  background: var(--wall);
+  color: #2d2d2d;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Ambient animations */
+@keyframes cloud-float {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(calc(100vw + 100%)); }
+}
+
+@keyframes plant-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes curtain-wave {
+  0%, 100% { transform: translateX(0) scaleX(1); }
+  50% { transform: translateX(2px) scaleX(1.01); }
+}
+
+@keyframes sunlight-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes dust-float {
+  0% { 
+    transform: translate(0, 0);
+    opacity: 0.3;
+  }
+  50% { 
+    transform: translate(10px, -20px);
+    opacity: 0.6;
+  }
+  100% { 
+    transform: translate(-5px, -40px);
+    opacity: 0;
+  }
+}
+
+@keyframes steam-rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-20px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes phone-vibrate {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  10%, 30%, 50%, 70%, 90% { transform: translate(-2px, 0) rotate(-1deg); }
+  20%, 40%, 60%, 80% { transform: translate(2px, 0) rotate(1deg); }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
